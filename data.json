@@ -1,14 +1,95 @@
 {
-  "updatedAt": "2026-12-02T05:36:12.743Z",
+  "updatedAt": "2026-12-02T05:41:07.724Z",
   "settings": {
     "currency": "ج.س",
     "commissionType": "percentage",
     "commissionValue": 0.05,
     "commissionLabel": "رسوم وساطة رمزية لتشغيل المنصة وضمان الحقوق",
     "announcementEnabled": false,
-    "announcementText": ""
+    "announcementText": "حصص الشتاء المخفضة "
   },
-  "teachers": [],
+  "teachers": [
+    {
+      "id": "t_101",
+      "name": "محمد خالد الطيب ",
+      "gender": "أستاذ",
+      "workplace": "امدرمان",
+      "experience": 3,
+      "qualification": "بكلاريوس تربية اسلامية ",
+      "cv": "خبرة 3 سنوات",
+      "stages": [
+        "ثانوية"
+      ],
+      "subjects": [
+        "تربية اسلامية"
+      ],
+      "city": "أمدرمان ",
+      "neighborhood": "الحتانة ",
+      "availabilityText": "العصر ",
+      "availabilityStatus": "available",
+      "verified": false,
+      "visible": false,
+      "rating": 2.5,
+      "completedSessions": 3,
+      "pricing": {
+        "online": {
+          "enabled": false,
+          "apps": [
+            "تلجرام"
+          ],
+          "solo": 8000,
+          "group": 3000
+        },
+        "atTeacher": {
+          "enabled": false,
+          "solo": 12000,
+          "group": 3000
+        },
+        "atStudent": {
+          "enabled": false,
+          "solo": 20000,
+          "group": 5000
+        }
+      }
+    },
+    {
+      "id": "t_102",
+      "name": "",
+      "gender": "أستاذ",
+      "workplace": "",
+      "experience": 0,
+      "qualification": "",
+      "cv": "",
+      "stages": [],
+      "subjects": [],
+      "city": "",
+      "neighborhood": "",
+      "availabilityText": "",
+      "availabilityStatus": "available",
+      "verified": false,
+      "visible": false,
+      "rating": 0,
+      "completedSessions": 0,
+      "pricing": {
+        "online": {
+          "enabled": false,
+          "apps": [],
+          "solo": 0,
+          "group": 0
+        },
+        "atTeacher": {
+          "enabled": false,
+          "solo": 0,
+          "group": 0
+        },
+        "atStudent": {
+          "enabled": false,
+          "solo": 0,
+          "group": 0
+        }
+      }
+    }
+  ],
   "groupSessions": [],
   "bookings": []
 }
