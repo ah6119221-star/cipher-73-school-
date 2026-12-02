@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>cipher school | دروس خصوصية بوساطة موثوقة</title>
+<meta name="description" content="منصة وساطة للدروس الخصوصية: أساتذة موثّقون للمراحل الابتدائية والمتوسطة والثانوية، أونلاين وحضوري.">
+<meta name="theme-color" content="#0B1120">
+<style>
+:root{--bg:#0B1120;--bg2:#111827;--card:#111827;--line:#1F2937;--tx:#E5E9F0;--mut:#8A98AD;--em:#10B981;--em2:#34D399;--gold:#F5C451;--sky:#38BDF8;--err:#F87171;--in:#0B1120;--r:16px}
+[data-theme=light]{--bg:#F3F6F9;--bg2:#fff;--card:#fff;--line:#DDE3EA;--tx:#0F1B2D;--mut:#5E6E82;--em:#059669;--em2:#047857;--gold:#B7810A;--sky:#0369A1;--err:#B91C1C;--in:#F3F6F9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",system-ui,"Noto Naskh Arabic",sans-serif;line-height:1.7;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(min-width:760px){body{padding-bottom:0}}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,"SF Mono",Consolas,Menlo,monospace;letter-spacing:.3px}
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--em),var(--sky));display:grid;place-items:center;color:#04110c;font-style:normal;font-size:13px}
+.dnav{display:none;gap:4px}
+.dnav a{padding:7px 14px;border-radius:20px;font-size:14px;color:var(--mut)}
+.dnav a.on{background:var(--line);color:var(--tx)}
+@media(min-width:760px){.dnav{display:flex}.bnav{display:none!important}}
+.ic{background:var(--line);border:0;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.ann{background:#10B9811f;border-bottom:1px solid var(--line);color:var(--em2);font-size:14px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.ann button{background:none;border:0;font-size:20px;line-height:1;color:inherit;padding:0 6px}
+.bnav{position:fixed;bottom:0;inset-inline:0;z-index:20;background:var(--bg2);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mut);padding:4px}
+.bnav .on{color:var(--em)}
+.view{display:none;max-width:980px;margin:0 auto;padding:18px 14px 40px}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;background:var(--em);color:#03140d}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--tx)}
+.btn.gold{background:var(--gold);color:#201500}.btn.tg{background:var(--sky);color:#03141f}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{line-height:1.4;margin:0}
+.hero{padding:30px 4px 10px}.hero h1{font-size:clamp(28px,6vw,46px);max-width:18ch}
+.hero p{color:var(--mut);max-width:56ch;font-size:17px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.steps{counter-reset:s;margin-top:26px}
+.steps .card{position:relative;padding-top:22px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;right:16px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#201500;display:grid;place-items:center;font-weight:800}
+.steps h3{font-size:17px}.steps p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.fee{margin-top:16px;border-inline-start:4px solid var(--gold)}
+.sec{font-size:21px;margin:28px 0 10px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:90px;resize:vertical}
+.bar{display:grid;gap:10px;margin:10px 0 12px}
+.srch{position:relative}.srch svg{position:absolute;top:13px;inset-inline-start:12px;color:var(--mut)}.srch input{padding-inline-start:40px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pill,.chip{white-space:nowrap;border:1.5px solid var(--line);background:transparent;border-radius:22px;padding:7px 16px;font-size:14px;color:var(--mut)}
+.pill.on,.chip.on{background:var(--em);border-color:var(--em);color:#03140d;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc{display:flex;flex-direction:column;gap:10px}
+.tc .top{display:flex;gap:12px;align-items:center}
+.av{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;flex:none}
+.tc h3{font-size:17px}
+.ver{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:#10B98122;color:var(--em2);border-radius:12px;padding:1px 9px;margin-inline-start:6px;font-weight:700}
+.meta{color:var(--mut);font-size:13.5px;display:flex;gap:12px;flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:4px}.meta svg{width:15px;height:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;padding:2px 10px;border-radius:12px;border:1px solid var(--line);color:var(--mut)}
+.tag.m{color:var(--sky);border-color:#38BDF855}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.foot small{color:var(--mut);display:block;font-size:12px}.foot b{color:var(--gold);font-size:18px}
+.fa{display:flex;gap:6px;align-items:center}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.hint{color:var(--mut);font-size:13px;margin:2px 0}
+.pb{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:var(--em)}.pb.f i{background:var(--gold)}
+.flash{animation:fl 1.6s}
+@keyframes fl{0%,60%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}
+.mo{position:fixed;inset:0;background:#000a;z-index:40;display:none;align-items:flex-end;justify-content:center}
+.mo.on{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px}
+@media(min-width:760px){.mo{align-items:center}.sheet{border-radius:22px}}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--in);border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:none;border-radius:9px;padding:9px;color:var(--mut);font-weight:700}.tabs .on{background:var(--em);color:#03140d}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+td,th{padding:8px 4px;border-top:1px solid var(--line);text-align:right}th{color:var(--mut);font-weight:400;font-size:13px}td b{color:var(--gold)}
+.l{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.rc{display:grid;gap:8px}
+.rc label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.rc label:has(input:checked){border-color:var(--em);background:#10B9811a}
+.rc input{width:auto;accent-color:var(--em)}.rc small{color:var(--mut);display:block}
+.rc.row3{grid-template-columns:repeat(3,1fr)}.rc.row3 label{flex-direction:column;text-align:center;gap:2px;padding:8px 4px;font-size:13.5px}
+.calc{background:var(--in);border-radius:12px;padding:12px;margin-top:14px}
+.calc div{display:flex;justify-content:space-between;padding:3px 0;font-size:14.5px}
+.calc .t{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:800;font-size:17px;color:var(--em2)}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 16px}
+.prog div{font-size:12px;color:var(--mut);text-align:center}
+.prog div:before{content:"";display:block;height:5px;border-radius:3px;background:var(--line);margin-bottom:5px}
+.prog .d{color:var(--tx)}.prog .d:before{background:var(--em)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.fld.bad input,.fld.bad textarea{border-color:var(--err)}
+.fld .er{display:none;color:var(--err);font-size:13px}.fld.bad .er{display:block}
+.pm{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.pm.on{border-color:var(--em)}
+.tg2{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.sw span{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.2s}
+.sw span:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--em)}.sw input:checked+span:after{inset-inline-start:23px}
+.wnav{display:flex;gap:10px;margin-top:18px}.wnav .btn{flex:1}
+.st{display:inline-block;border-radius:12px;padding:2px 12px;font-weight:700;font-size:14px;background:#10B98122;color:var(--em2)}
+.st.c{background:#F8717122;color:var(--err)}.st.w{background:#F5C45122;color:var(--gold)}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--em);color:#03140d;font-weight:700;padding:10px 18px;border-radius:24px;font-size:14px;z-index:60;display:none;max-width:90%;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a href="#home" class="logo"><i>73</i><span class="ltr" id="pn"></span></a>
+  <nav class="dnav" id="dnav"></nav>
+  <button class="ic" id="themeBtn" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+</header>
+<div class="ann" id="ann" hidden><span id="annT"></span><button id="annX" aria-label="إغلاق الإعلان">×</button></div>
+
+<section class="view" id="view-home">
+  <div class="hero">
+    <h1>دروس خصوصية بثقة، وأجر كريم للأستاذ</h1>
+    <p>نربط الطالب بأستاذ موثّق في الابتدائية والمتوسطة والثانوية، أونلاين أو حضورياً، ونتولى الوساطة وضمان الحقوق للطرفين.</p>
+    <div class="cta"><a class="btn" href="#students">أنا طالب / احجز حصة</a><a class="btn ghost" href="#teachers">أنا أستاذ / للمعلمين</a></div>
+  </div>
+  <div class="grid g3 steps">
+    <div class="card"><h3>اختر أستاذك</h3><p>فلتر بالمرحلة والمدينة والجنس ونوع الدرس، وقارن الأسعار بوضوح.</p></div>
+    <div class="card"><h3>احجز حصتك</h3><p>أرسل طلبك وتكلفته المحسوبة مسبقاً، واحتفظ بكود الحجز.</p></div>
+    <div class="card"><h3>تابع حالة طلبك</h3><p>أدخل كود الحجز في أي وقت لتعرف حالته وملاحظة الوسيط.</p></div>
+  </div>
+  <div class="card fee"><b>رسوم الوساطة:</b> <span id="feeTxt"></span></div>
+  <h2 class="sec">تواصل مع الوسيط والمطوّر</h2>
+  <div class="cta" style="margin-top:0"><a class="btn" id="waHome" target="_blank" rel="noopener">واتساب 249917099844</a><a class="btn ghost" id="tgHome" target="_blank" rel="noopener">تليجرام @cipher_73</a></div>
+</section>
+
+<section class="view" id="view-students">
+  <h2 class="ltr" id="sT" style="margin-bottom:10px"></h2>
+  <div class="bar">
+    <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="ابحث بالاسم أو المادة أو الحي" aria-label="بحث"></div>
+    <div class="pills" id="sStage"></div>
+    <div class="two"><select id="sCity" aria-label="المدينة"></select>
+      <select id="sMode" aria-label="نوع الحصة"><option value="">كل أنواع الحصص</option><option value="online">أونلاين</option><option value="inperson">حضوري</option></select></div>
+    <div class="two"><select id="sGender" aria-label="الجنس"><option value="">أستاذ / أستاذة</option><option>أستاذ</option><option>أستاذة</option></select>
+      <button class="chip" id="sNow" type="button" aria-pressed="false">🟢 المتاحون الآن فقط</button></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="hint" id="cnt"></div><button class="btn ghost sm" id="rf" type="button">تحديث</button></div>
+  <div class="hint" id="dbst"></div>
+  <div class="grid g3" id="list" style="margin-top:8px"></div>
+
+  <h2 class="sec" id="gsH" hidden>الحصص الجماعية المتاحة (مقاعد محدودة)</h2>
+  <div class="grid g3" id="gs"></div>
+
+  <h2 class="sec">تتبّع حالة حجزك</h2>
+  <div class="card" id="trk">
+    <div class="two" style="grid-template-columns:1fr auto"><input id="tcode" placeholder="مثال: CS-4821" dir="ltr" aria-label="كود الحجز"><button class="btn" id="tgo">تتبّع</button></div>
+    <div id="tmine" class="chips" style="margin-top:10px"></div><div id="tres" style="margin-top:10px"></div>
+  </div>
+
+  <h2 class="sec">لم تجد أستاذك المناسب؟</h2>
+  <div class="card">
+    <div class="two"><div><label class="l" for="rqS">المادة</label><input id="rqS" placeholder="الرياضيات"></div><div><label class="l" for="rqT">المرحلة</label><select id="rqT"><option>ابتدائي</option><option>متوسط</option><option>ثانوي</option></select></div></div>
+    <label class="l" for="rqA">الحي / المدينة</label><input id="rqA">
+    <button class="btn" id="rqB" style="width:100%;margin-top:14px">أرسل الطلب للوسيط</button>
+  </div>
+</section>
+
+<section class="view" id="view-teachers">
+  <h2 class="ltr" id="tT"></h2>
+  <p class="hint">أربع خطوات قصيرة. بياناتك تُحفظ تلقائياً في هذا المتصفح.</p>
+  <div class="prog" id="prog"></div>
+  <div class="card" id="wbody"></div>
+</section>
+
+<nav class="bnav" id="bnav"></nav>
+<div class="mo" id="mo"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const PLATFORM_CONFIG = {
+  mainName: "cipher school",
+  studentPlatformName: "73 Cipher student",
+  teacherPlatformName: "cipher 73 teacher",
+  dataUrl: "./data.json",
+  brokerWhatsapp: "249917099844",
+  brokerWhatsappUrl: "https://wa.me/249917099844",
+  brokerTelegram: "cipher_73",
+  brokerTelegramUrl: "https://t.me/cipher_73",
+  currency: "ج.س",
+  commission: {
+    type: "percentage",
+    value: 0.05,
+    label: "رسوم وساطة رمزية لتشغيل المنصة وضمان الحقوق"
+  }
+};
+
+/* ===== أدوات ===== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n || 0).toLocaleString("ar-EG");
+const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const CFG = PLATFORM_CONFIG, COM = CFG.commission; let CUR = CFG.currency;
+const waUrl = t => CFG.brokerWhatsappUrl + (t ? "?text=" + encodeURIComponent(t) : "");
+const tgUrl = t => CFG.brokerTelegramUrl + (t ? "?text=" + encodeURIComponent(t) : "");
+function toast(t){ const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.i); toast.i = setTimeout(() => e.style.display = "none", 3200); }
+async function copy(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ return false; } }
+function send(msg, via){
+  if(via === "tg"){ copy(msg).then(ok => toast(ok ? "تم نسخ الرسالة. الصقها في محادثة تليجرام" : "افتح المحادثة والصق رسالتك")); window.open(tgUrl(msg), "_blank", "noopener"); }
+  else window.open(waUrl(msg), "_blank", "noopener");
+}
+const comm = a => COM.type === "fixed" ? (+COM.value || 0) : Math.round(a * (+COM.value || 0));
+const ICO = {
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5"/></svg>',
+  check:'<svg viewBox="0 0 24 24" style="width:13px;height:13px"><path d="m5 12 5 5 9-10"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  stu:'<svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg>',
+  tea:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'
+};
+const AVAIL = {available:["🟢","متاح"], busy:["🟡","مشغول"], unavailable:["🔴","غير متاح"]};
+const BS = {pending:["قيد المراجعة","w"], booking:["قيد الحجز","w"], approved:["تم الموافقة على الحجز",""], done:["مكتمل",""], cancelled:["ملغي","c"]};
+const MODES = {online:"أونلاين", atTeacher:"حضوري عند الأستاذ", atStudent:"حضوري عند الطالب"};
+const STAGES = ["ابتدائي","متوسط","ثانوي"];
+const SUBJ = ["الرياضيات","الفيزياء","الكيمياء","الأحياء","اللغة العربية","اللغة الإنجليزية","التربية الإسلامية","الحاسوب"];
+
+/* ===== بيانات افتراضية احتياطية (6 أساتذة + حصتان جماعيتان) ===== */
+const mkT = (id, name, g, city, area, exp, qual, subj, stg, rate, done, av, o, t, s) => ({id, name, gender:g, workplace:"", experience:exp, qualification:qual, cv:"", stages:stg, subjects:subj, city, neighborhood:area, availabilityText:"", availabilityStatus:av, verified:true, visible:true, rating:rate, completedSessions:done,
+  pricing:{online:{enabled:!!o, apps:["تليجرام","جوجل ميت"], solo:o ? o[0] : 0, group:o ? o[1] : 0}, atTeacher:{enabled:!!t, solo:t ? t[0] : 0, group:t ? t[1] : 0}, atStudent:{enabled:!!s, solo:s ? s[0] : 0, group:s ? s[1] : 0}}});
+const FALLBACK = {updatedAt:"", settings:{currency:"ج.س", commissionType:"percentage", commissionValue:0.05, commissionLabel:COM.label, announcementEnabled:false, announcementText:""},
+  teachers:[
+    mkT("t_1","محمد الطيب","أستاذ","الخرطوم","الرياض",8,"بكالوريوس هندسة",["الرياضيات","الفيزياء"],["ثانوي"],4.9,124,"available",[8000,4000],[10000,5000],[14000,0]),
+    mkT("t_2","سارة عبدالله","أستاذة","أمدرمان","الثورة",5,"بكالوريوس تربية - إنجليزي",["اللغة الإنجليزية"],["ابتدائي","متوسط"],4.8,86,"available",[6000,3000],null,[9000,0]),
+    mkT("t_3","إبراهيم حسن","أستاذ","بحري","الصافية",12,"ماجستير كيمياء",["الكيمياء","الأحياء"],["متوسط","ثانوي"],4.7,210,"busy",null,[12000,6000],[15000,0]),
+    mkT("t_4","آمنة يوسف","أستاذة","الخرطوم","أركويت",3,"بكالوريوس لغة عربية",["اللغة العربية","التربية الإسلامية"],["ابتدائي","متوسط"],4.6,40,"available",[5000,2500],[6500,0],null),
+    mkT("t_5","خالد عمر","أستاذ","أمدرمان","الملازمين",6,"بكالوريوس حاسوب",["الحاسوب","الرياضيات"],["متوسط","ثانوي"],4.5,58,"unavailable",[7000,3500],null,null),
+    mkT("t_6","هبة أحمد","أستاذة","بحري","شمبات",9,"ماجستير فيزياء",["الفيزياء"],["ثانوي"],4.9,150,"available",[9000,4500],[11000,5500],null)],
+  groupSessions:[
+    {id:"grp_1", teacherId:"t_1", teacherName:"محمد الطيب", subject:"الرياضيات", stage:"ثانوي", title:"مراجعة الرياضيات للشهادة", mode:"حضوري", locationOrApp:"الخرطوم - الرياض", dateTime:"الجمعة 4:00 م", pricePerSeat:3000, totalSeats:10, bookedSeats:4, status:"open"},
+    {id:"grp_2", teacherId:"t_2", teacherName:"سارة عبدالله", subject:"اللغة الإنجليزية", stage:"متوسط", title:"محادثة إنجليزية للمتوسط", mode:"أونلاين", locationOrApp:"تليجرام", dateTime:"السبت 6:00 م", pricePerSeat:2000, totalSeats:8, bookedSeats:8, status:"full"}],
+  bookings:[]};
+
+/* ===== الحالة ===== */
+let DB = null;
+const SF = {q:"", stage:"الكل", city:"", mode:"", gender:"", now:false};
+const priceOf = (t, m, f) => { const p = t.pricing && t.pricing[m]; return p && p.enabled ? (+p[f] || 0) : 0; };
+const modeList = t => Object.keys(MODES).filter(m => priceOf(t, m, "solo") > 0 || priceOf(t, m, "group") > 0);
+const minPrice = t => { const a = []; Object.keys(MODES).forEach(m => ["solo","group"].forEach(f => { const v = priceOf(t, m, f); if(v > 0) a.push(v); })); return a.length ? Math.min(...a) : 0; };
+const grad = n => { let h = 0; for(const c of String(n)) h = (h * 31 + c.charCodeAt(0)) % 360; return "linear-gradient(135deg,hsl(" + h + " 60% 42%),hsl(" + ((h + 50) % 360) + " 65% 32%))"; };
+const BASE = () => location.href.split("#")[0];
+
+function normalize(d){
+  d = d || {}; d.settings = Object.assign({}, FALLBACK.settings, d.settings || {});
+  d.teachers = (Array.isArray(d.teachers) ? d.teachers : []).filter(t => t && t.id && t.name && t.visible !== false);
+  d.teachers.forEach(t => { t.stages = t.stages || []; t.subjects = t.subjects || []; t.pricing = t.pricing || {}; t.availabilityStatus = AVAIL[t.availabilityStatus] ? t.availabilityStatus : (t.availabilityStatus === "full" ? "unavailable" : "available"); });
+  d.groupSessions = Array.isArray(d.groupSessions) ? d.groupSessions : [];
+  d.bookings = Array.isArray(d.bookings) ? d.bookings : [];
+  return d;
+}
+function applySettings(st){
+  if(st.currency) CUR = CFG.currency = st.currency;
+  COM.type = st.commissionType === "fixed" ? "fixed" : "percentage";
+  if(typeof st.commissionValue === "number") COM.value = st.commissionValue;
+  if(st.commissionLabel) COM.label = st.commissionLabel;
+  $("#feeTxt").textContent = COM.label + (COM.type === "fixed" ? " (" + fmt(COM.value) + " " + CUR + " لكل حجز)." : " (" + fmt(COM.value * 100) + "٪ من أجر الأستاذ).");
+  const on = st.announcementEnabled && st.announcementText && sessionStorage.getItem("c73_ann_x") !== st.announcementText;
+  $("#ann").hidden = !on; $("#annT").textContent = st.announcementText || "";
+}
+$("#annX").onclick = () => { try{ sessionStorage.setItem("c73_ann_x", $("#annT").textContent); }catch(e){} $("#ann").hidden = true; };
+
+/* ===== التحميل (كاش للإنترنت الضعيف) ===== */
+function applyDB(d){
+  DB = normalize(d); applySettings(DB.settings);
+  const cities = [...new Set(DB.teachers.map(t => t.city).filter(Boolean))];
+  $("#sCity").innerHTML = '<option value="">كل المدن</option>' + cities.map(c => '<option>' + esc(c) + '</option>').join("");
+  if(!cities.includes(SF.city)) SF.city = ""; $("#sCity").value = SF.city;
+  renderList(); renderGroups(); renderMine(); deep();
+}
+let busy = false;
+async function loadData(manual){
+  if(busy) return; busy = true; const st = $("#dbst"), rf = $("#rf"); rf.disabled = true;
+  if(!DB){ const c = lsGet("c73_db", null); applyDB(c && c.teachers ? c : FALLBACK); st.textContent = c ? "جارٍ التحديث..." : "جارٍ تحميل البيانات..."; }
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 12000);
+  try{
+    const r = await fetch(CFG.dataUrl.replace(/\?.*$/, "") + "?t=" + Date.now(), {signal:ac.signal, cache:"no-store"});
+    if(!r.ok) throw new Error("http");
+    const d = await r.json(); if(!d || !Array.isArray(d.teachers)) throw new Error("format");
+    lsSet("c73_db", d); applyDB(d);
+    st.textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"});
+  }catch(e){ st.textContent = lsGet("c73_db", null) ? "تعذّر التحديث. المعروض آخر نسخة محفوظة." : "تعذّر التحديث. المعروض بيانات افتراضية مؤقتة."; if(manual) toast("تعذّر الاتصال"); }
+  finally{ clearTimeout(to); busy = false; rf.disabled = false; }
+}
+$("#rf").onclick = () => loadData(true);
+
+/* ===== الثيم ===== */
+function setTheme(t){ document.documentElement.dataset.theme = t; try{ localStorage.setItem("c73_theme", t); }catch(e){} }
+try{ const s = localStorage.getItem("c73_theme"); if(s) document.documentElement.dataset.theme = s; }catch(e){}
+$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* ===== الهوية والتنقل ===== */
+$("#pn").textContent = "<" + CFG.mainName + "/>";
+$("#sT").textContent = CFG.studentPlatformName; $("#tT").textContent = CFG.teacherPlatformName;
+$("#waHome").href = waUrl("السلام عليكم، أرغب في الاستفسار عن " + CFG.mainName); $("#tgHome").href = tgUrl();
+const NAV = [["home","الرئيسية",ICO.home],["students","الطلاب",ICO.stu],["teachers","الأساتذة",ICO.tea]];
+$("#dnav").innerHTML = NAV.map(n => '<a href="#' + n[0] + '" data-n="' + n[0] + '">' + n[1] + '</a>').join("") + '<a href="' + waUrl() + '" target="_blank" rel="noopener">الوسيط</a>';
+$("#bnav").innerHTML = NAV.map(n => '<a href="#' + n[0] + '" data-n="' + n[0] + '">' + n[2] + n[1] + '</a>').join("") + '<a href="' + waUrl() + '" target="_blank" rel="noopener">' + ICO.chat + 'الوسيط</a>';
+let pend = null;
+function route(){
+  const [k, v] = location.hash.slice(1).split("=");
+  const view = NAV.some(n => n[0] === k) ? k : (k === "teacher" || k === "group") ? "students" : "home";
+  $$(".view").forEach(e => e.classList.toggle("on", e.id === "view-" + view));
+  $$("[data-n]").forEach(e => e.classList.toggle("on", e.dataset.n === view));
+  closeModal(true); pend = (k === "teacher" || k === "group") && v ? {k, v: decodeURIComponent(v)} : null;
+  if(!pend) window.scrollTo(0, 0); deep();
+}
+function deep(){
+  if(!pend || !DB) return; const p = pend; pend = null;
+  if(p.k === "teacher") openTeacher(p.v);
+  else { const el = document.getElementById("g-" + p.v); if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); } }
+}
+window.addEventListener("hashchange", route);
+
+/* ===== مشاركة ===== */
+function share(text, url){
+  const msg = text + "\n" + url;
+  if(navigator.share){ navigator.share({title:CFG.mainName, text, url}).catch(() => {}); } else window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+
+/* ===== قسم الطلاب: الفلاتر والبطاقات ===== */
+$("#sStage").innerHTML = ["الكل"].concat(STAGES).map(s => '<button class="pill' + (s === "الكل" ? " on" : "") + '" data-st="' + s + '">' + s + '</button>').join("");
+$("#sStage").onclick = e => { const b = e.target.closest("[data-st]"); if(!b) return; SF.stage = b.dataset.st; $$("#sStage .pill").forEach(p => p.classList.toggle("on", p === b)); renderList(); };
+$("#sq").oninput = e => { SF.q = e.target.value; renderList(); };
+$("#sCity").onchange = e => { SF.city = e.target.value; renderList(); };
+$("#sMode").onchange = e => { SF.mode = e.target.value; renderList(); };
+$("#sGender").onchange = e => { SF.gender = e.target.value; renderList(); };
+$("#sNow").onclick = e => { SF.now = !SF.now; e.currentTarget.classList.toggle("on", SF.now); e.currentTarget.setAttribute("aria-pressed", SF.now); renderList(); };
+
+function cardHTML(t, preview){
+  const av = AVAIL[t.availabilityStatus] || AVAIL.available, mn = minPrice(t);
+  return '<article class="card tc"><div class="top"><div class="av" style="background:' + grad(t.name) + '">' + esc(t.name.trim()[0]) + '</div><div>' +
+    '<h3>' + esc(t.gender + " " + t.name) + (t.verified ? '<span class="ver">' + ICO.check + 'موثّق ✓</span>' : "") + '</h3>' +
+    '<div class="meta"><span>' + av[0] + ' ' + av[1] + '</span><span>★ ' + fmt(t.rating) + ' (' + fmt(t.completedSessions) + ' حصة)</span></div></div></div>' +
+    '<div class="meta"><span>' + ICO.pin + esc([t.city, t.neighborhood].filter(Boolean).join(" - ") || "الموقع") + '</span><span>' + ICO.clock + 'خبرة ' + fmt(t.experience) + ' سنة</span></div>' +
+    '<div class="meta"><span>' + ICO.book + esc(t.subjects.join("، ") || "المواد") + '</span></div>' +
+    '<div class="tags">' + t.stages.map(s => '<span class="tag">' + esc(s) + '</span>').join("") + modeList(t).map(m => '<span class="tag m">' + MODES[m] + '</span>').join("") + '</div>' +
+    '<div class="foot"><div><small>يبدأ من</small><b>' + (mn ? fmt(mn) + " " + esc(CUR) : "عند التواصل") + '</b></div>' +
+    (preview ? "" : '<div class="fa"><button class="ic" data-share="' + esc(t.id) + '" aria-label="مشاركة">' + ICO.share + '</button><button class="btn sm" data-open="' + esc(t.id) + '">التفاصيل والحجز</button></div>') + '</div></article>';
+}
+function renderList(){
+  if(!DB) return; const q = SF.q.trim();
+  const r = DB.teachers.filter(t =>
+    (SF.stage === "الكل" || t.stages.includes(SF.stage)) && (!SF.city || t.city === SF.city) && (!SF.gender || t.gender === SF.gender) &&
+    (!SF.now || t.availabilityStatus === "available") &&
+    (!SF.mode || (SF.mode === "online" ? modeList(t).includes("online") : modeList(t).some(m => m !== "online"))) &&
+    (!q || (t.name + " " + t.subjects.join(" ") + " " + t.city + " " + t.neighborhood).includes(q)));
+  $("#cnt").textContent = fmt(r.length) + " أستاذ";
+  $("#list").innerHTML = r.length ? r.map(t => cardHTML(t)).join("") : '<div class="empty" style="grid-column:1/-1">لا توجد نتائج. جرّب تغيير الفلاتر.</div>';
+}
+$("#list").onclick = e => {
+  const o = e.target.closest("[data-open]"); if(o){ openTeacher(o.dataset.open); return; }
+  const s = e.target.closest("[data-share]"); if(s){ const t = DB.teachers.find(x => x.id === s.dataset.share); if(t) share("أنصحك بـ " + t.gender + " " + t.name + " (" + t.subjects.join("، ") + ") على " + CFG.studentPlatformName, BASE() + "#teacher=" + encodeURIComponent(t.id)); }
+};
+
+/* ===== سجل الطالب المحلي + كود الحجز ===== */
+const OK = "c73_my_orders";
+function newCode(){
+  const used = new Set(DB.bookings.map(b => b.code).concat(lsGet(OK, []).map(o => o.code))); let c;
+  do{ c = "CS-" + (1000 + Math.floor(Math.random() * 9000)); }while(used.has(c));
+  return c;
+}
+function logOrder(code, title){ const a = lsGet(OK, []); a.unshift({code, title, ts:Date.now()}); lsSet(OK, a.slice(0, 20)); renderMine(); }
+
+/* ===== النافذة: السيرة والحجز ===== */
+function closeModal(silent){ $("#mo").classList.remove("on"); if(!silent && /^#(teacher|group)=/.test(location.hash)) history.replaceState(null, "", "#students"); }
+$("#mo").onclick = e => { if(e.target.id === "mo") closeModal(); };
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+function openTeacher(id){
+  const t = DB.teachers.find(x => x.id === id); if(!t) return;
+  const ms = modeList(t), av = AVAIL[t.availabilityStatus], can = ms.length && t.availabilityStatus !== "unavailable";
+  const rows = ms.map(m => '<tr><td>' + MODES[m] + '</td><td>' + (priceOf(t, m, "solo") ? '<b>' + fmt(priceOf(t, m, "solo")) + '</b>' : "—") + '</td><td>' + (priceOf(t, m, "group") ? '<b>' + fmt(priceOf(t, m, "group")) + '</b>' : "—") + '</td></tr>').join("");
+  const modeCards = ms.map((m, i) => '<label><input type="radio" name="bm" value="' + m + '"' + (i ? "" : " checked") + '><div>' + MODES[m] + '<small>' + (m === "online" ? "عبر " + esc((t.pricing.online.apps || []).join(" أو ") || "تليجرام أو جوجل ميت") : m === "atTeacher" ? "في موقع الأستاذ" : "في موقع الطالب") + '</small></div></label>').join("");
+  $("#sheet").innerHTML =
+    '<div class="shh"><h3>' + esc(t.gender + " " + t.name) + (t.verified ? '<span class="ver">' + ICO.check + 'موثّق ✓</span>' : "") + '</h3><div class="fa"><button class="ic" id="msh" aria-label="مشاركة">' + ICO.share + '</button><button class="ic" id="mx" aria-label="إغلاق">' + ICO.x + '</button></div></div>' +
+    '<div class="tabs"><button class="on" data-tb="a">السيرة والأسعار</button><button data-tb="b">احجز حصة</button></div>' +
+    '<div id="tbA"><div class="meta"><span>' + av[0] + ' ' + av[1] + '</span><span>★ ' + fmt(t.rating) + ' (' + fmt(t.completedSessions) + ' حصة)</span><span>' + ICO.pin + esc([t.city, t.neighborhood].filter(Boolean).join(" - ")) + '</span><span>' + ICO.clock + 'خبرة ' + fmt(t.experience) + ' سنة</span></div>' +
+    '<p class="hint">' + [t.qualification && "المؤهل: " + esc(t.qualification), t.workplace && "العمل: " + esc(t.workplace), t.availabilityText && "الأوقات: " + esc(t.availabilityText)].filter(Boolean).join(" | ") + '</p><p>' + esc(t.cv || "لا توجد نبذة.") + '</p>' +
+    '<div class="tags">' + t.subjects.concat(t.stages).map(s => '<span class="tag">' + esc(s) + '</span>').join("") + '</div>' +
+    (ms.length ? '<table><tr><th>طريقة الدرس</th><th>فردي (للحصة)</th><th>مجموعة (للطالب)</th></tr>' + rows + '</table>' : '<p class="hint">الأسعار تُحدَّد عند التواصل مع الوسيط.</p>') + '</div>' +
+    '<div id="tbB" hidden>' + (can ?
+      '<label class="l" for="bn">اسم الطالب</label><input id="bn" autocomplete="name"><label class="l" for="bp">رقم واتساب الطالب</label><input id="bp" type="tel" inputmode="tel" dir="ltr">' +
+      '<span class="l">طريقة الدرس</span><div class="rc" id="rm">' + modeCards + '</div>' +
+      '<div id="plw" hidden><label class="l" for="bpl">التطبيق</label><select id="bpl">' + ((t.pricing.online && t.pricing.online.apps && t.pricing.online.apps.length ? t.pricing.online.apps : ["تليجرام","جوجل ميت"]).map(a => '<option>' + esc(a) + '</option>').join("")) + '</select></div>' +
+      '<label class="l" for="bt">نوع الحصة</label><select id="bt"></select>' +
+      '<span class="l">عدد الحصص</span><div class="rc row3" id="rp"><label><input type="radio" name="bc" value="1" checked>حصة واحدة</label><label><input type="radio" name="bc" value="4">باقة 4 حصص</label><label><input type="radio" name="bc" value="8">باقة 8 حصص</label></div>' +
+      '<label class="l" for="bnote">المرحلة والمادة والوقت المناسب</label><textarea id="bnote" placeholder="مثال: ثانوي - رياضيات - مساءً"></textarea>' +
+      '<div class="calc" id="calc"></div><div class="cta"><button class="btn" id="bw" style="flex:1">أرسل عبر واتساب</button><button class="btn tg" id="bt2" style="flex:1">تليجرام</button></div>'
+      : '<p>' + (ms.length ? "هذا الأستاذ غير متاح حالياً." : "لم تُحدَّد أسعار هذا الأستاذ بعد.") + ' تواصل مع الوسيط ليرتّب لك البديل.</p><a class="btn" target="_blank" rel="noopener" href="' + waUrl("أرغب في حجز حصة مع " + t.gender + " " + t.name) + '">تواصل مع الوسيط</a>') + '</div>';
+  $("#mo").classList.add("on");
+  $("#mx").onclick = () => closeModal();
+  $("#msh").onclick = () => share("أنصحك بـ " + t.gender + " " + t.name + " على " + CFG.studentPlatformName, BASE() + "#teacher=" + encodeURIComponent(t.id));
+  $$("[data-tb]").forEach(b => b.onclick = () => { $$("[data-tb]").forEach(x => x.classList.toggle("on", x === b)); $("#tbA").hidden = b.dataset.tb !== "a"; $("#tbB").hidden = b.dataset.tb !== "b"; });
+  if(!can) return;
+  const cur = () => $("input[name=bm]:checked").value, cnt = () => +$("input[name=bc]:checked").value, price = () => priceOf(t, cur(), $("#bt").value);
+  function opts(){ const m = cur(); $("#bt").innerHTML = (priceOf(t, m, "solo") ? '<option value="solo">فردي</option>' : "") + (priceOf(t, m, "group") ? '<option value="group">مجموعة</option>' : ""); $("#plw").hidden = m !== "online"; calc(); }
+  function calc(){ const a = price() * cnt(), f = comm(a); $("#calc").innerHTML = '<div><span>أجر الأستاذ (' + fmt(cnt()) + ' × ' + fmt(price()) + ')</span><span>' + fmt(a) + ' ' + esc(CUR) + '</span></div><div><span>' + esc(COM.label) + '</span><span>' + fmt(f) + ' ' + esc(CUR) + '</span></div><div class="t"><span>الإجمالي</span><span>' + fmt(a + f) + ' ' + esc(CUR) + '</span></div>'; }
+  $("#rm").onchange = opts; $("#bt").onchange = calc; $("#rp").onchange = calc; opts();
+  const go = via => {
+    const n = $("#bn").value.trim(), p = $("#bp").value.replace(/[^\d+]/g, "");
+    if(n.length < 3 || p.length < 8){ toast("اكتب اسمك ورقمك"); return; }
+    const a = price() * cnt(), f = comm(a), code = newCode();
+    logOrder(code, t.gender + " " + t.name);
+    send(["*طلب حجز - " + CFG.studentPlatformName + "*", "كود الحجز: " + code, "", "الأستاذ: " + t.gender + " " + t.name, "الطالب: " + n, "الواتساب: " + p,
+      "الطريقة: " + MODES[cur()] + (cur() === "online" ? " (" + $("#bpl").value + ")" : ""), "النوع: " + ($("#bt").value === "solo" ? "فردي" : "مجموعة"), "عدد الحصص: " + cnt(),
+      "الأجر: " + a + " " + CUR, "الرسوم: " + f + " " + CUR, "الإجمالي: " + (a + f) + " " + CUR, "ملاحظات: " + ($("#bnote").value.trim() || "-")].join("\n"), via);
+    toast("كودك " + code + ". احتفظ به لتتبّع الحجز");
+  };
+  $("#bw").onclick = () => go("wa"); $("#bt2").onclick = () => go("tg");
+}
+
+/* ===== الحصص الجماعية ===== */
+function renderGroups(){
+  const L = DB.groupSessions.filter(g => g.status === "open" || g.status === "full"); $("#gsH").hidden = !L.length;
+  $("#gs").innerHTML = L.map(g => {
+    const left = Math.max(0, g.totalSeats - g.bookedSeats), full = left === 0 || g.status === "full", pc = g.totalSeats ? Math.min(100, Math.round(g.bookedSeats / g.totalSeats * 100)) : 0;
+    return '<article class="card tc" id="g-' + esc(g.id) + '"><h3>' + esc(g.title) + '</h3><div class="meta"><span>' + ICO.book + esc([g.subject, g.stage].filter(Boolean).join(" - ")) + '</span><span>' + ICO.tea + esc(g.teacherName) + '</span></div>' +
+      '<div class="meta"><span>' + ICO.clock + esc(g.dateTime) + '</span><span>' + ICO.pin + esc(g.mode + (g.locationOrApp ? " - " + g.locationOrApp : "")) + '</span></div>' +
+      '<div><div class="pb' + (full ? " f" : "") + '"><i style="width:' + pc + '%"></i></div><div class="hint">حجز ' + fmt(g.bookedSeats) + ' من ' + fmt(g.totalSeats) + ' — متبقي ' + fmt(left) + ' مقاعد</div></div>' +
+      '<div class="foot"><b>' + fmt(g.pricePerSeat) + ' ' + esc(CUR) + '</b><div class="fa"><button class="ic" data-gsh="' + esc(g.id) + '" aria-label="مشاركة الحصة">' + ICO.share + '</button><button class="btn sm" data-seat="' + esc(g.id) + '"' + (full ? " disabled" : "") + '>' + (full ? "اكتمل العدد" : "احجز مقعدك الآن") + '</button></div></div></article>';
+  }).join("");
+}
+$("#gs").onclick = e => {
+  const sh = e.target.closest("[data-gsh]"); const st = e.target.closest("[data-seat]");
+  const g = DB.groupSessions.find(x => x.id === ((sh && sh.dataset.gsh) || (st && st.dataset.seat))); if(!g) return;
+  if(sh){ share("حصة جماعية: " + g.title + " (" + g.dateTime + ") على " + CFG.studentPlatformName, BASE() + "#group=" + encodeURIComponent(g.id)); return; }
+  if(g.bookedSeats >= g.totalSeats) return;
+  const f = comm(g.pricePerSeat), code = newCode(); logOrder(code, g.title);
+  send(["*حجز مقعد - " + CFG.studentPlatformName + "*", "كود الحجز: " + code, "", "الحصة: " + g.title, "الأستاذ: " + g.teacherName, "الموعد: " + g.dateTime, "المكان: " + g.mode + " " + (g.locationOrApp || ""),
+    "السعر: " + g.pricePerSeat + " " + CUR, "الرسوم: " + f + " " + CUR, "الإجمالي: " + (g.pricePerSeat + f) + " " + CUR, "", "اسم الطالب:", "رقم الواتساب:"].join("\n"), "wa");
+  toast("كودك " + code + ". احتفظ به لتتبّع الحجز");
+};
+
+/* ===== تتبّع الحجز ===== */
+function track(raw){
+  const c = String(raw || "").trim().toUpperCase().replace(/^CS-?/, "CS-"), r = $("#tres");
+  if(!/^CS-\d{3,}$/.test(c)){ r.innerHTML = '<div class="hint">أدخل الكود بالشكل CS-4821</div>'; return; }
+  const b = DB.bookings.find(x => String(x.code).toUpperCase() === c);
+  if(!b){ r.innerHTML = '<div class="hint">لم يظهر هذا الكود بعد. قد يستغرق تسجيله لدى الوسيط بعض الوقت، وتأكد من الكود.</div>'; return; }
+  const s = BS[b.status] || BS.pending;
+  r.innerHTML = '<div class="card" style="background:var(--in)"><div><b class="ltr">' + esc(b.code) + '</b> <span class="st ' + s[1] + '">' + s[0] + '</span></div>' + (b.teacherName ? '<div class="hint">الأستاذ: ' + esc(b.teacherName) + '</div>' : "") + (b.note ? '<p>ملاحظة الوسيط: ' + esc(b.note) + '</p>' : "") + '</div>';
+}
+$("#tgo").onclick = () => track($("#tcode").value);
+$("#tcode").addEventListener("keydown", e => { if(e.key === "Enter") track(e.target.value); });
+function renderMine(){ const a = lsGet(OK, []); $("#tmine").innerHTML = a.length ? '<span class="hint" style="width:100%">طلباتك السابقة على هذا الجهاز:</span>' + a.map(o => '<button class="chip ltr" data-c="' + esc(o.code) + '">' + esc(o.code) + '</button>').join("") : ""; }
+$("#tmine").onclick = e => { const b = e.target.closest("[data-c]"); if(b){ $("#tcode").value = b.dataset.c; track(b.dataset.c); } };
+
+/* ===== طلب أستاذ مناسب ===== */
+$("#rqB").onclick = () => {
+  const s = $("#rqS").value.trim(), a = $("#rqA").value.trim(); if(!s || !a){ toast("اكتب المادة والحي"); return; }
+  send("*طلب أستاذ - " + CFG.studentPlatformName + "*\nالمادة: " + s + "\nالمرحلة: " + $("#rqT").value + "\nالحي / المدينة: " + a, "wa");
+};
+
+/* ===== معالج الأساتذة (4 خطوات) ===== */
+const WK = "c73_wiz";
+const blank = () => ({step:1, name:"", gender:"أستاذ", phone:"", qual:"", workplace:"", exp:"", bio:"", stages:[], subjects:[], city:"", area:"", availability:"", apps:[],
+  prices:{online:{on:false, ind:"", grp:""}, atTeacher:{on:false, ind:"", grp:""}, atStudent:{on:false, ind:"", grp:""}}});
+let W = Object.assign(blank(), lsGet(WK, {})); if(!W.prices) W = blank();
+const save = () => lsSet(WK, W);
+const TITLES = ["بياناتك","المراحل والموقع","الأسعار","الإرسال"];
+function toTeacher(){
+  const mk = m => { const p = W.prices[m]; return p.on ? {enabled:(+p.ind > 0 || +p.grp > 0), solo:+p.ind || 0, group:+p.grp || 0} : {enabled:false, solo:0, group:0}; };
+  const o = mk("online");
+  return {id:"t_new", name:W.name.trim(), gender:W.gender, workplace:W.workplace.trim(), experience:+W.exp || 0, qualification:W.qual.trim(), cv:W.bio.trim(), stages:W.stages, subjects:W.subjects, city:W.city.trim(), neighborhood:W.area.trim(),
+    availabilityText:W.availability.trim(), availabilityStatus:"available", verified:false, visible:false, rating:0, completedSessions:0, pricing:{online:{enabled:o.enabled, apps:W.prices.online.on ? W.apps : [], solo:o.solo, group:o.group}, atTeacher:mk("atTeacher"), atStudent:mk("atStudent")}};
+}
+const chips = (arr, sel, k) => arr.map(x => '<button type="button" class="chip' + (sel.includes(x) ? " on" : "") + '" data-ch="' + k + '" data-v="' + esc(x) + '">' + esc(x) + '</button>').join("");
+const fld = (id, label, val, extra) => '<div class="fld" id="f-' + id + '"><label class="l" for="w-' + id + '">' + label + '</label><input id="w-' + id + '" data-k="' + id + '" value="' + esc(val) + '" ' + (extra || "") + '><div class="er">هذا الحقل مطلوب.</div></div>';
+function renderWiz(){
+  $("#prog").innerHTML = TITLES.map((t, i) => '<div class="' + (i < W.step ? "d" : "") + '">' + t + '</div>').join("");
+  let h = "";
+  if(W.step === 1){
+    h = fld("name", "الاسم الكامل", W.name, 'autocomplete="name"') + '<label class="l" for="w-gender">اللقب</label><select id="w-gender" data-k="gender"><option' + (W.gender === "أستاذ" ? " selected" : "") + '>أستاذ</option><option' + (W.gender === "أستاذة" ? " selected" : "") + '>أستاذة</option></select>' +
+      fld("phone", "رقم واتساب (يصل للوسيط فقط)", W.phone, 'type="tel" inputmode="tel" dir="ltr"') + fld("qual", "المؤهل العلمي", W.qual) + '<div class="l">مكان العمل الحالي</div><input data-k="workplace" value="' + esc(W.workplace) + '">' +
+      '<div class="l">سنوات الخبرة</div><input data-k="exp" type="number" min="0" max="50" inputmode="numeric" value="' + esc(W.exp) + '"><div class="l">نبذة (CV)</div><textarea data-k="bio" maxlength="300">' + esc(W.bio) + '</textarea>';
+  } else if(W.step === 2){
+    h = '<div class="fld" id="f-stages"><span class="l">المراحل</span><div class="chips">' + chips(STAGES, W.stages, "stages") + '</div><div class="er">اختر مرحلة.</div></div>' +
+      '<div class="fld" id="f-subjects"><span class="l">المواد</span><div class="chips">' + chips(SUBJ.concat(W.subjects.filter(s => !SUBJ.includes(s))), W.subjects, "subjects") + '</div><div class="two" style="grid-template-columns:1fr auto;margin-top:8px"><input id="xs" placeholder="مادة أخرى" aria-label="مادة أخرى"><button type="button" class="btn ghost sm" id="xsb">إضافة</button></div><div class="er">اختر مادة.</div></div>' +
+      fld("city", "المدينة", W.city) + '<div class="l">الحي</div><input data-k="area" value="' + esc(W.area) + '"><div class="l">أوقات التدريس المتاحة</div><input data-k="availability" placeholder="مثال: الجمعة والثلاثاء مساءً" value="' + esc(W.availability) + '">';
+  } else if(W.step === 3){
+    h = '<div class="fld" id="f-prices"><p class="hint">فعّل ما تقدّمه. سعر المجموعة للطالب الواحد. الأسعار للحصة (' + esc(CUR) + ').</p>' +
+      Object.keys(MODES).map(m => { const p = W.prices[m];
+        return '<div class="pm' + (p.on ? " on" : "") + '"><div class="tg2"><span>' + MODES[m] + '</span><label class="sw"><input type="checkbox" data-sw="' + m + '"' + (p.on ? " checked" : "") + ' aria-label="' + MODES[m] + '"><span></span></label></div>' +
+          (p.on ? '<div class="two"><div><div class="l">فردي</div><input type="number" min="0" inputmode="numeric" data-p="' + m + '.ind" value="' + esc(p.ind) + '"></div><div><div class="l">مجموعة</div><input type="number" min="0" inputmode="numeric" data-p="' + m + '.grp" value="' + esc(p.grp) + '"></div></div>' : "") +
+          (m === "online" && p.on ? '<span class="l">تطبيقات الدرس</span><div class="chips">' + chips(["تليجرام","جوجل ميت","واتساب"], W.apps, "apps") + '</div>' : "") + '</div>'; }).join("") + '<div class="er">فعّل طريقة واحدة وأدخل سعرها الفردي أو الجماعي.</div></div>';
+  } else {
+    const t = toTeacher();
+    h = '<p class="hint">هكذا ستظهر بطاقتك للطلاب بعد مراجعة الوسيط وتوثيقك:</p>' + cardHTML(t, true) +
+      '<p style="margin:14px 0 0">اضغط للإرسال إلى الوسيط. سيراجع بياناتك ويتواصل معك للتوثيق.</p><div class="cta"><button class="btn" id="sw" style="flex:1">أرسل عبر واتساب</button><button class="btn tg" id="st" style="flex:1">أرسل عبر تليجرام</button></div>';
+  }
+  h += '<div class="wnav">' + (W.step > 1 ? '<button class="btn ghost" id="pv">السابق</button>' : "") + (W.step < 4 ? '<button class="btn" id="nx">التالي</button>' : '<button class="btn ghost" id="clr">مسح النموذج</button>') + '</div>';
+  $("#wbody").innerHTML = h;
+  const go = d => { W.step += d; save(); renderWiz(); window.scrollTo(0, 0); };
+  if($("#nx")) $("#nx").onclick = () => { if(validStep()) go(1); };
+  if($("#pv")) $("#pv").onclick = () => go(-1);
+  if(W.step === 4){
+    const msg = () => {
+      const t = toTeacher(), pr = [];
+      Object.keys(MODES).forEach(m => { const p = t.pricing[m]; if(p.enabled) pr.push("- " + MODES[m] + (m === "online" && p.apps.length ? " (" + p.apps.join("، ") + ")" : "") + ": فردي " + (p.solo || "-") + " | مجموعة " + (p.group || "-") + " " + CUR); });
+      return ["*طلب انضمام أستاذ - " + CFG.teacherPlatformName + "*", "", "الاسم: " + t.gender + " " + t.name, "الواتساب: " + W.phone, "المؤهل: " + t.qualification, "مكان العمل: " + (t.workplace || "-"), "الخبرة: " + t.experience + " سنة",
+        "المراحل: " + t.stages.join("، "), "المواد: " + t.subjects.join("، "), "الموقع: " + t.city + " - " + (t.neighborhood || "-"), "الأوقات: " + (t.availabilityText || "-"), "نبذة: " + (t.cv || "-"), "", "الأسعار:"].concat(pr, ["", "للإدخال السريع في لوحة الإدارة (لا تعدّله):", JSON.stringify(t)]).join("\n");
+    };
+    $("#sw").onclick = () => send(msg(), "wa"); $("#st").onclick = () => send(msg(), "tg");
+    $("#clr").onclick = () => { if(confirm("مسح كل البيانات؟")){ W = blank(); save(); renderWiz(); } };
+  }
+}
+function validStep(){
+  const bad = {};
+  if(W.step === 1){ bad.name = W.name.trim().length < 3; bad.phone = !/^\+?\d{8,15}$/.test(W.phone.replace(/[^\d+]/g, "")); bad.qual = !W.qual.trim(); }
+  if(W.step === 2){ bad.stages = !W.stages.length; bad.subjects = !W.subjects.length; bad.city = !W.city.trim(); }
+  if(W.step === 3){ bad.prices = !Object.values(W.prices).some(p => p.on && (+p.ind > 0 || +p.grp > 0)); }
+  let first = null;
+  for(const k in bad){ const e = $("#f-" + k); if(e) e.classList.toggle("bad", bad[k]); if(bad[k] && !first) first = e; }
+  if(first){ first.scrollIntoView({block:"center"}); return false; }
+  return true;
+}
+$("#wbody").addEventListener("input", e => {
+  const el = e.target;
+  if(el.dataset.k) W[el.dataset.k] = el.value;
+  else if(el.dataset.p){ const [m, f] = el.dataset.p.split("."); W.prices[m][f] = el.value; } else return;
+  save();
+});
+$("#wbody").addEventListener("change", e => { const m = e.target.dataset.sw; if(!m) return; W.prices[m].on = e.target.checked; save(); renderWiz(); });
+$("#wbody").addEventListener("click", e => {
+  const c = e.target.closest("[data-ch]");
+  if(c){ const a = W[c.dataset.ch], v = c.dataset.v, i = a.indexOf(v); i < 0 ? a.push(v) : a.splice(i, 1); save(); c.classList.toggle("on"); return; }
+  if(e.target.id === "xsb"){ const v = $("#xs").value.trim(); if(v){ if(!W.subjects.includes(v)) W.subjects.push(v); save(); renderWiz(); } }
+});
+
+/* ===== تشغيل ===== */
+renderWiz(); route(); loadData();
+</script>
+</body>
+</html>

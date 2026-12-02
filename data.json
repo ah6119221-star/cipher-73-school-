@@ -1,0 +1,329 @@
+{
+  "updatedAt": "2026-12-02T00:00:00Z",
+  "settings": {
+    "currency": "ج.س",
+    "commissionType": "percentage",
+    "commissionValue": 0.05,
+    "commissionLabel": "رسوم وساطة رمزية لتشغيل المنصة وضمان الحقوق",
+    "announcementEnabled": true,
+    "announcementText": "مراجعات مكثفة للشهادة الثانوية والمتوسطة — احجز مقعدك الآن!"
+  },
+  "teachers": [
+    {
+      "id": "t_101",
+      "name": "محمد الطيب",
+      "gender": "أستاذ",
+      "workplace": "مدرسة الخرطوم الثانوية",
+      "experience": 8,
+      "qualification": "بكالوريوس هندسة",
+      "cv": "إعداد طلاب الشهادة الثانوية بحل نماذج الامتحانات السابقة.",
+      "stages": [
+        "ثانوي"
+      ],
+      "subjects": [
+        "الرياضيات",
+        "الفيزياء"
+      ],
+      "city": "الخرطوم",
+      "neighborhood": "الرياض",
+      "availabilityText": "السبت والاثنين مساءً",
+      "availabilityStatus": "available",
+      "verified": true,
+      "visible": false,
+      "rating": 4.9,
+      "completedSessions": 124,
+      "pricing": {
+        "online": {
+          "enabled": true,
+          "apps": [
+            "تليجرام",
+            "جوجل ميت"
+          ],
+          "solo": 8000,
+          "group": 4000
+        },
+        "atTeacher": {
+          "enabled": true,
+          "solo": 10000,
+          "group": 5000
+        },
+        "atStudent": {
+          "enabled": true,
+          "solo": 14000,
+          "group": 0
+        }
+      }
+    },
+    {
+      "id": "t_102",
+      "name": "سارة عبدالله",
+      "gender": "أستاذة",
+      "workplace": "مركز النور التعليمي",
+      "experience": 5,
+      "qualification": "بكالوريوس تربية - لغة إنجليزية",
+      "cv": "تدريس المحادثة والقراءة بأسلوب ممتع.",
+      "stages": [
+        "ابتدائي",
+        "متوسط"
+      ],
+      "subjects": [
+        "اللغة الإنجليزية"
+      ],
+      "city": "أمدرمان",
+      "neighborhood": "الثورة",
+      "availabilityText": "يومياً بعد العصر",
+      "availabilityStatus": "available",
+      "verified": true,
+      "visible": false,
+      "rating": 4.8,
+      "completedSessions": 86,
+      "pricing": {
+        "online": {
+          "enabled": true,
+          "apps": [
+            "تليجرام",
+            "جوجل ميت"
+          ],
+          "solo": 6000,
+          "group": 3000
+        },
+        "atTeacher": {
+          "enabled": false,
+          "solo": 0,
+          "group": 0
+        },
+        "atStudent": {
+          "enabled": true,
+          "solo": 9000,
+          "group": 0
+        }
+      }
+    },
+    {
+      "id": "t_103",
+      "name": "إبراهيم حسن",
+      "gender": "أستاذ",
+      "workplace": "",
+      "experience": 12,
+      "qualification": "ماجستير كيمياء",
+      "cv": "خبرة طويلة في إعداد طلاب الشهادة.",
+      "stages": [
+        "متوسط",
+        "ثانوي"
+      ],
+      "subjects": [
+        "الكيمياء",
+        "الأحياء"
+      ],
+      "city": "بحري",
+      "neighborhood": "الصافية",
+      "availabilityText": "الجمعة والثلاثاء",
+      "availabilityStatus": "busy",
+      "verified": true,
+      "visible": false,
+      "rating": 4.7,
+      "completedSessions": 210,
+      "pricing": {
+        "online": {
+          "enabled": false,
+          "apps": [],
+          "solo": 0,
+          "group": 0
+        },
+        "atTeacher": {
+          "enabled": true,
+          "solo": 12000,
+          "group": 6000
+        },
+        "atStudent": {
+          "enabled": true,
+          "solo": 15000,
+          "group": 0
+        }
+      }
+    },
+    {
+      "id": "t_104",
+      "name": "آمنة يوسف",
+      "gender": "أستاذة",
+      "workplace": "",
+      "experience": 3,
+      "qualification": "بكالوريوس لغة عربية",
+      "cv": "تأسيس في القراءة والكتابة والنحو.",
+      "stages": [
+        "ابتدائي",
+        "متوسط"
+      ],
+      "subjects": [
+        "اللغة العربية",
+        "التربية الإسلامية"
+      ],
+      "city": "الخرطوم",
+      "neighborhood": "أركويت",
+      "availabilityText": "مساءً",
+      "availabilityStatus": "available",
+      "verified": true,
+      "visible": false,
+      "rating": 4.6,
+      "completedSessions": 40,
+      "pricing": {
+        "online": {
+          "enabled": true,
+          "apps": [
+            "تليجرام"
+          ],
+          "solo": 5000,
+          "group": 2500
+        },
+        "atTeacher": {
+          "enabled": true,
+          "solo": 6500,
+          "group": 0
+        },
+        "atStudent": {
+          "enabled": false,
+          "solo": 0,
+          "group": 0
+        }
+      }
+    },
+    {
+      "id": "t_105",
+      "name": "خالد عمر",
+      "gender": "أستاذ",
+      "workplace": "",
+      "experience": 6,
+      "qualification": "بكالوريوس حاسوب",
+      "cv": "مبادئ البرمجة والحاسوب للمراحل المتوسطة والثانوية.",
+      "stages": [
+        "متوسط",
+        "ثانوي"
+      ],
+      "subjects": [
+        "الحاسوب",
+        "الرياضيات"
+      ],
+      "city": "أمدرمان",
+      "neighborhood": "الملازمين",
+      "availabilityText": "",
+      "availabilityStatus": "unavailable",
+      "verified": true,
+      "visible": false,
+      "rating": 4.5,
+      "completedSessions": 58,
+      "pricing": {
+        "online": {
+          "enabled": true,
+          "apps": [
+            "جوجل ميت"
+          ],
+          "solo": 7000,
+          "group": 3500
+        },
+        "atTeacher": {
+          "enabled": false,
+          "solo": 0,
+          "group": 0
+        },
+        "atStudent": {
+          "enabled": false,
+          "solo": 0,
+          "group": 0
+        }
+      }
+    },
+    {
+      "id": "t_106",
+      "name": "هبة أحمد",
+      "gender": "أستاذة",
+      "workplace": "",
+      "experience": 9,
+      "qualification": "ماجستير فيزياء",
+      "cv": "شرح مبسّط للفيزياء مع تطبيقات عملية.",
+      "stages": [
+        "ثانوي"
+      ],
+      "subjects": [
+        "الفيزياء"
+      ],
+      "city": "بحري",
+      "neighborhood": "شمبات",
+      "availabilityText": "الخميس والجمعة",
+      "availabilityStatus": "available",
+      "verified": true,
+      "visible": false,
+      "rating": 4.9,
+      "completedSessions": 150,
+      "pricing": {
+        "online": {
+          "enabled": true,
+          "apps": [
+            "تليجرام",
+            "جوجل ميت"
+          ],
+          "solo": 9000,
+          "group": 4500
+        },
+        "atTeacher": {
+          "enabled": true,
+          "solo": 11000,
+          "group": 5500
+        },
+        "atStudent": {
+          "enabled": false,
+          "solo": 0,
+          "group": 0
+        }
+      }
+    }
+  ],
+  "groupSessions": [
+    {
+      "id": "grp_101",
+      "teacherId": "t_101",
+      "teacherName": "محمد الطيب",
+      "subject": "الرياضيات",
+      "stage": "ثانوي",
+      "title": "مراجعة الرياضيات للشهادة",
+      "mode": "حضوري",
+      "locationOrApp": "الخرطوم - الرياض",
+      "dateTime": "الجمعة 4:00 م",
+      "pricePerSeat": 3000,
+      "totalSeats": 10,
+      "bookedSeats": 4,
+      "status": "closed"
+    },
+    {
+      "id": "grp_102",
+      "teacherId": "t_102",
+      "teacherName": "سارة عبدالله",
+      "subject": "اللغة الإنجليزية",
+      "stage": "متوسط",
+      "title": "محادثة إنجليزية للمتوسط",
+      "mode": "أونلاين",
+      "locationOrApp": "تليجرام",
+      "dateTime": "السبت 6:00 م",
+      "pricePerSeat": 2000,
+      "totalSeats": 8,
+      "bookedSeats": 3,
+      "status": "closed"
+    }
+  ],
+  "bookings": [
+    {
+      "code": "CS-1001",
+      "studentName": "طالب تجريبي",
+      "studentPhone": "0000",
+      "teacherName": "محمد الطيب",
+      "subject": "الرياضيات",
+      "lessonType": "أونلاين فردي",
+      "sessionsCount": 4,
+      "teacherAmount": 32000,
+      "commissionAmount": 1600,
+      "totalPrice": 33600,
+      "status": "approved",
+      "note": "حجز تجريبي لاختبار التتبّع. احذفه من لوحة الإدارة.",
+      "createdAt": "2026-12-02T00:00:00Z"
+    }
+  ]
+}

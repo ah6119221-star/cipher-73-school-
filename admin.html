@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0B1120">
+<title>لوحة الإدارة</title>
+<style>
+:root{--bg:#0B1120;--bg2:#111827;--line:#1F2937;--tx:#E5E9F0;--mut:#8A98AD;--em:#10B981;--gold:#F5C451;--err:#F87171;--in:#0B1120}
+[data-theme=light]{--bg:#F3F6F9;--bg2:#fff;--line:#DDE3EA;--tx:#0F1B2D;--mut:#5E6E82;--em:#059669;--gold:#B7810A;--err:#B91C1C;--in:#F3F6F9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.7;padding-bottom:50px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;cursor:pointer;color:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,"SF Mono",Consolas,Menlo,monospace;font-weight:800}
+.hdr{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hdr .row{margin:0}
+main{max-width:900px;margin:0 auto;padding:12px}
+.btn{border:0;border-radius:11px;padding:8px 14px;min-height:42px;font-weight:700;background:var(--em);color:#03140d;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.g{background:transparent;border:1.5px solid var(--line);color:var(--tx)}
+.btn.r{background:transparent;border:1.5px solid var(--err);color:var(--err)}
+.btn.y{background:var(--gold);color:#201500}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:14px}
+.btn:disabled{opacity:.5}
+.dot{display:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.dirty .dot{display:inline-block}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:16px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.l{font-size:13px;font-weight:700;margin:8px 0 3px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media(max-width:520px){.fg{grid-template-columns:1fr}}
+.ck{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px}.ck input{width:auto;accent-color:var(--em)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 12px;padding-bottom:4px}
+.tabs button{white-space:nowrap;border:1.5px solid var(--line);background:none;border-radius:20px;padding:7px 16px}
+.tabs .on{background:var(--em);border-color:var(--em);color:#03140d;font-weight:700}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--em)}
+.hint{color:var(--mut);font-size:13px;margin:4px 0}
+.warn{border-inline-start:4px solid var(--gold);background:#F5C45118;padding:8px 12px;border-radius:8px;font-size:13.5px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.st{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.st b{display:block;font-size:22px;color:var(--em)}.st span{font-size:12.5px;color:var(--mut)}
+.fin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+@media(max-width:640px){.fin{grid-template-columns:1fr}}
+.fin .st b{font-size:18px;color:var(--gold)}
+.qb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.qb button{border:1.5px solid var(--line);background:none;border-radius:18px;padding:5px 12px;font-size:13.5px}
+.qb .on{background:var(--em);border-color:var(--em);color:#03140d;font-weight:700}
+.qb .on.bz{background:var(--gold);border-color:var(--gold);color:#201500}.qb .on.un{background:var(--err);border-color:var(--err);color:#fff}
+.bdg{display:inline-block;font-size:12px;border-radius:12px;padding:0 9px;margin-inline-start:6px;border:1px solid var(--line);color:var(--mut)}
+.bdg.v{color:var(--em);border-color:var(--em)}
+.pb{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.pb i{display:block;height:100%;background:var(--em)}
+.pb.f i{background:var(--gold)}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--em);color:#03140d;font-weight:700;padding:9px 18px;border-radius:22px;display:none;z-index:60;font-size:14px;max-width:90%;text-align:center}
+#toast.e{background:var(--err);color:#fff}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="ltr" style="font-size:22px">&lt;cipher school/&gt;</div>
+  <div class="hint">لوحة الإدارة. أدخل الرمز السري</div>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="الرمز السري">
+  <button class="btn" id="unlock">دخول</button>
+  <div class="hint" id="lockMsg" style="color:var(--err)"></div>
+</div>
+
+<div id="shell" hidden>
+  <header class="hdr" id="hdr">
+    <span class="ltr">&lt;cipher school/&gt; admin</span>
+    <div class="row">
+      <button class="btn" id="pub"><span class="dot"></span>نشر التعديلات على الموقع</button>
+      <button class="btn g sm" id="th" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+      <button class="btn g sm" id="lk" aria-label="قفل"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="stats"></section>
+    <div class="tabs" id="tabs"></div>
+    <div id="app"></div>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* لا يوجد أي توكن أو رمز ثابت داخل هذا الملف. التوكن والإعدادات تُحفظ في localStorage على جهازك فقط. */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n || 0).toLocaleString("ar-EG");
+
+const BS = {pending:"قيد المراجعة", booking:"قيد الحجز", approved:"تم الموافقة على الحجز", done:"مكتمل", cancelled:"ملغي"};
+const AV = {available:["🟢","متاح",""], busy:["🟡","مشغول","bz"], unavailable:["🔴","غير متاح","un"]};
+const LS = "c73_admin_cfg", PINK = "c73_admin_pin";
+let cfg = {owner:"", repo:"", branch:"main", path:"data.json", token:""};
+try{ Object.assign(cfg, JSON.parse(localStorage.getItem(LS) || "{}")); }catch(e){}
+let DB, sha = null, dirty = false, tab = "teachers"; const openSet = new Set();
+
+function toast(t, e){ const x = $("#toast"); x.textContent = t; x.className = e ? "e" : ""; x.style.display = "block"; clearTimeout(toast.i); toast.i = setTimeout(() => x.style.display = "none", 3800); }
+function mark(){ dirty = true; $("#hdr").classList.add("dirty"); }
+function clean(){ dirty = false; $("#hdr").classList.remove("dirty"); }
+
+/* ---------- قفل PIN ---------- */
+async function hashPin(s){ try{ const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("c73|" + s)); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); }catch(e){ return "p:" + s; } }
+let fails = 0, lockedUntil = 0;
+async function tryUnlock(){
+  if(Date.now() < lockedUntil){ $("#lockMsg").textContent = "انتظر قليلاً ثم أعد المحاولة"; return; }
+  const h = await hashPin($("#pin").value), good = localStorage.getItem(PINK) || await hashPin("7373");
+  if(h === good){ sessionStorage.setItem("c73_ok", "1"); $("#lock").hidden = true; $("#shell").hidden = false; boot(); }
+  else { fails++; $("#pin").value = ""; $("#lockMsg").textContent = "الرمز غير صحيح"; if(fails >= 5){ lockedUntil = Date.now() + 15000; fails = 0; } }
+}
+$("#unlock").onclick = tryUnlock;
+$("#pin").addEventListener("keydown", e => { if(e.key === "Enter") tryUnlock(); });
+$("#lk").onclick = () => { sessionStorage.removeItem("c73_ok"); location.reload(); };
+$("#th").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; };
+
+/* ---------- GitHub API (Base64 يدعم UTF-8) ---------- */
+const ready = () => cfg.owner && cfg.repo && cfg.token;
+const api = () => "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents/" + cfg.path.split("/").map(encodeURIComponent).join("/");
+const hd = () => ({"Authorization":"Bearer " + cfg.token, "Accept":"application/vnd.github+json", "Content-Type":"application/json"});
+const b64 = s => { const u = new TextEncoder().encode(s); let b = ""; for(let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(b); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const errMsg = r => r.status === 401 ? "التوكن غير صالح" : r.status === 403 ? "التوكن بلا صلاحية الكتابة" : r.status === 404 ? "المستودع أو الملف غير موجود" : "خطأ GitHub " + r.status;
+
+const blankDB = () => ({updatedAt:"", settings:{currency:"ج.س", commissionType:"percentage", commissionValue:0.05, commissionLabel:"رسوم وساطة رمزية لتشغيل المنصة وضمان الحقوق", announcementEnabled:false, announcementText:""}, teachers:[], groupSessions:[], bookings:[]});
+function normalize(d){
+  const b = blankDB(); d = d || {};
+  d.settings = Object.assign(b.settings, d.settings || {});
+  ["teachers","groupSessions","bookings"].forEach(k => d[k] = Array.isArray(d[k]) ? d[k] : []);
+  d.teachers.forEach(t => { if(t.availabilityStatus === "full") t.availabilityStatus = "unavailable"; if(!AV[t.availabilityStatus]) t.availabilityStatus = "available"; });
+  d.bookings.forEach(x => { x.studentPhone = String(x.studentPhone || "").replace(/\D/g, "").slice(-4); if(!BS[x.status]) x.status = "pending"; });
+  return d;
+}
+async function pull(silent){
+  if(!ready()){ if(!silent) toast("أكمل إعدادات الربط أولاً", 1); return; }
+  if(dirty && !silent && !confirm("لديك تعديلات غير منشورة. استبدالها بأحدث نسخة؟")) return;
+  try{
+    const r = await fetch(api() + "?ref=" + encodeURIComponent(cfg.branch) + "&t=" + Date.now(), {headers:hd(), cache:"no-store"});
+    if(r.status === 404){ if(!silent) toast("الملف غير موجود، سيُنشأ عند النشر"); sha = null; return; }
+    if(!r.ok) throw new Error(errMsg(r));
+    const j = await r.json(); DB = normalize(JSON.parse(unb64(j.content))); sha = j.sha; clean(); render();
+    if(!silent) toast("تم سحب أحدث البيانات");
+  }catch(e){ toast(e.message || "تعذّر الاتصال", 1); }
+}
+async function fetchSha(){ const r = await fetch(api() + "?ref=" + encodeURIComponent(cfg.branch) + "&t=" + Date.now(), {headers:hd(), cache:"no-store"}); if(r.ok){ sha = (await r.json()).sha; } else if(r.status === 404) sha = null; }
+const comm = a => DB.settings.commissionType === "fixed" ? (+DB.settings.commissionValue || 0) : Math.round((+a || 0) * (+DB.settings.commissionValue || 0));
+const tot = b => b.totalPrice || ((b.teacherAmount || 0) + (b.commissionAmount || comm(b.teacherAmount)));
+async function publish(){
+  if(!ready()){ toast("أكمل إعدادات الربط في تبويب الإعدادات", 1); tab = "settings"; render(); return; }
+  DB.groupSessions.forEach(g => { const t = DB.teachers.find(x => x.id === g.teacherId); if(t) g.teacherName = t.name; autoClose(g); });
+  DB.bookings.forEach(b => { if(!b.commissionAmount) b.commissionAmount = comm(b.teacherAmount); if(!b.totalPrice) b.totalPrice = (b.teacherAmount || 0) + b.commissionAmount; if(!b.createdAt) b.createdAt = new Date().toISOString(); });
+  DB.updatedAt = new Date().toISOString();
+  $("#pub").disabled = true;
+  try{
+    if(sha === null) await fetchSha();
+    for(let k = 0; k < 2; k++){
+      const body = {message:"تحديث " + cfg.path + " " + DB.updatedAt, content:b64(JSON.stringify(DB, null, 2)), branch:cfg.branch}; if(sha) body.sha = sha;
+      const r = await fetch(api(), {method:"PUT", headers:hd(), body:JSON.stringify(body)});
+      if(r.ok){ sha = (await r.json()).content.sha; clean(); toast("تم النشر. يظهر في الموقع خلال دقيقة تقريباً"); render(); break; }
+      if((r.status === 409 || r.status === 422) && k === 0){ await fetchSha(); continue; }
+      throw new Error(errMsg(r));
+    }
+  }catch(e){ toast(e.message || "تعذّر النشر", 1); }
+  $("#pub").disabled = false;
+}
+$("#pub").onclick = publish;
+
+/* ---------- مخطط الحقول ---------- */
+const ST = ["ابتدائي","متوسط","ثانوي"];
+const FT = [["name","الاسم","t"],["gender","اللقب","s",["أستاذ","أستاذة"]],["workplace","مكان العمل","t"],["experience","سنوات الخبرة","n"],["qualification","المؤهل","t"],["cv","نبذة (CV)","a"],["stages","المراحل (افصل بـ |)","l"],["subjects","المواد (افصل بـ |)","l"],["city","المدينة","t"],["neighborhood","الحي","t"],["availabilityText","أوقات التدريس","t"],["rating","التقييم (0-5)","n"],["completedSessions","الحصص المكتملة","n"],["pricing.online.enabled","أونلاين مفعّل","b"],["pricing.online.apps","تطبيقات الأونلاين (|)","l"],["pricing.online.solo","أونلاين فردي","n"],["pricing.online.group","أونلاين مجموعة","n"],["pricing.atTeacher.enabled","عند الأستاذ مفعّل","b"],["pricing.atTeacher.solo","عند الأستاذ فردي","n"],["pricing.atTeacher.group","عند الأستاذ مجموعة","n"],["pricing.atStudent.enabled","عند الطالب مفعّل","b"],["pricing.atStudent.solo","عند الطالب فردي","n"],["pricing.atStudent.group","عند الطالب مجموعة","n"]];
+const FG = [["teacherId","الأستاذ","ts"],["title","عنوان الحصة","t"],["subject","المادة","t"],["stage","المرحلة","s",ST],["mode","النوع","s",["حضوري","أونلاين"]],["locationOrApp","المكان / التطبيق","t"],["dateTime","الموعد","t"],["pricePerSeat","سعر المقعد","n"],["totalSeats","عدد المقاعد","n"],["bookedSeats","عدد الحاجزين","n"],["status","الحالة","s",["open:مفتوحة","full:مكتملة","closed:مغلقة"]]];
+const FB = [["code","كود الحجز (من رسالة الطالب)","t"],["studentName","اسم الطالب","t"],["studentPhone","آخر 4 أرقام من هاتف الطالب فقط","t"],["teacherName","الأستاذ","t"],["subject","المادة","t"],["lessonType","نوع الحصة","t"],["sessionsCount","عدد الحصص","n"],["teacherAmount","أجر الأستاذ","n"],["commissionAmount","العمولة","n"],["totalPrice","الإجمالي","n"],["note","ملاحظة تظهر للطالب","a"],["createdAt","التاريخ","t"]];
+const FS = [["currency","العملة","t"],["commissionType","نوع العمولة","s",["percentage:نسبة مئوية","fixed:قيمة ثابتة لكل حجز"]],["commissionValue","القيمة (0.05 = 5%)","n"],["commissionLabel","نص العمولة المعروض","t"],["announcementEnabled","تفعيل شريط الإعلانات","b"],["announcementText","نص الإعلان","a"]];
+const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const k = p.split("."), l = k.pop(); let c = o; k.forEach(x => c = c[x] = c[x] || {}); c[l] = v; };
+
+function fld(o, f, c, i){
+  const [p, l, t, op] = f, v = getP(o, p), at = 'data-c="' + c + '" data-i="' + i + '" data-p="' + p + '" data-t="' + t + '"';
+  if(t === "b") return '<label class="ck"><input type="checkbox" ' + at + (v ? " checked" : "") + '>' + l + '</label>';
+  let x;
+  if(t === "s" || t === "ts"){
+    const O = t === "ts" ? DB.teachers.map(q => q.id + ":" + q.name) : op;
+    x = '<select ' + at + '>' + (t === "ts" && !DB.teachers.some(q => q.id === v) ? '<option value="">اختر</option>' : "") + O.map(z => { const k = z.indexOf(":"), a = k < 0 ? z : z.slice(0, k), b = k < 0 ? z : z.slice(k + 1); return '<option value="' + esc(a) + '"' + (a === v ? " selected" : "") + '>' + esc(b) + '</option>'; }).join("") + '</select>';
+  } else if(t === "a") x = '<textarea ' + at + '>' + esc(v) + '</textarea>';
+  else x = '<input ' + at + ' type="' + (t === "n" ? "number" : "text") + '" step="any" ' + (p === "studentPhone" ? 'inputmode="numeric" maxlength="4" ' : "") + 'value="' + esc(t === "l" ? (v || []).join(" | ") : v) + '">';
+  return '<div><div class="l">' + l + '</div>' + x + '</div>';
+}
+const fields = (o, F, c, i) => '<div class="fg">' + F.map(f => fld(o, f, c, i)).join("") + '</div>';
+const det = (k, label, body) => '<details data-k="' + k + '"' + (openSet.has(k) ? " open" : "") + '><summary>' + label + '</summary>' + body + '</details>';
+
+const BL = {
+  teachers: n => ({id:"t_" + n, name:"", gender:"أستاذ", workplace:"", experience:0, qualification:"", cv:"", stages:[], subjects:[], city:"", neighborhood:"", availabilityText:"", availabilityStatus:"available", verified:false, visible:false, rating:0, completedSessions:0, pricing:{online:{enabled:false, apps:[], solo:0, group:0}, atTeacher:{enabled:false, solo:0, group:0}, atStudent:{enabled:false, solo:0, group:0}}}),
+  groupSessions: n => ({id:"grp_" + n, teacherId:"", teacherName:"", subject:"", stage:"ثانوي", title:"", mode:"حضوري", locationOrApp:"", dateTime:"", pricePerSeat:0, totalSeats:10, bookedSeats:0, status:"open"}),
+  bookings: n => ({code:"CS-" + n, studentName:"", studentPhone:"", teacherName:"", subject:"", lessonType:"", sessionsCount:1, teacherAmount:0, commissionAmount:0, totalPrice:0, status:"pending", note:"", createdAt:new Date().toISOString()})
+};
+const nextN = (arr, k, start) => Math.max(start - 1, ...arr.map(x => parseInt(String(x[k]).replace(/\D/g, "")) || 0)) + 1;
+function autoClose(g){ if(g.totalSeats > 0 && g.bookedSeats >= g.totalSeats) g.status = "full"; else if(g.status === "full") g.status = "open"; }
+
+/* ---------- الإحصاءات ---------- */
+const sum = (a, f) => a.reduce((s, x) => s + (f(x) || 0), 0);
+function renderStats(){
+  const b = DB.bookings, d = b.filter(x => x.status === "done"), cur = DB.settings.currency;
+  const S = [[DB.teachers.filter(t => t.visible !== false && t.availabilityStatus === "available").length, "أساتذة متاحون"], [DB.groupSessions.filter(g => g.status === "open").length, "حصص جماعية مفتوحة"], [b.filter(x => x.status === "pending" || x.status === "booking").length, "طلبات قيد الحجز"], [b.filter(x => x.status === "approved").length, "طلبات مؤكدة"]];
+  const F = [[sum(d, tot), "إجمالي الحجوزات المكتملة"], [sum(d, x => x.teacherAmount), "مستحقات الأساتذة"], [sum(d, x => x.commissionAmount || comm(x.teacherAmount)), "صافي عمولتك"]];
+  $("#stats").innerHTML = '<div class="stats">' + S.map(s => '<div class="st"><b>' + fmt(s[0]) + '</b><span>' + s[1] + '</span></div>').join("") + '</div><div class="fin">' + F.map(s => '<div class="st"><b>' + fmt(s[0]) + " " + esc(cur) + '</b><span>' + s[1] + '</span></div>').join("") + '</div>';
+}
+
+/* ---------- العرض ---------- */
+const TABS = {teachers:"الأساتذة", groupSessions:"الحصص الجماعية", bookings:"طلبات الطلاب", settings:"إعدادات الربط والموقع"};
+function teacherCard(t, i){
+  const a = t.availabilityStatus;
+  return '<div class="card"><b>' + esc(t.gender + " " + (t.name || "جديد")) + '</b>' + (t.verified ? '<span class="bdg v">موثّق ✓</span>' : "") + (t.visible === false ? '<span class="bdg">مخفي</span>' : "") +
+    '<div class="hint">' + esc([t.city, t.neighborhood].filter(Boolean).join(" - ")) + ' ★ ' + fmt(t.rating) + ' (' + fmt(t.completedSessions) + ' حصة)</div>' +
+    '<div class="qb">' + Object.keys(AV).map(k => '<button data-q="av" data-v="' + k + '" data-i="' + i + '" class="' + (a === k ? "on " + AV[k][2] : "") + '">' + AV[k][0] + " " + AV[k][1] + '</button>').join("") + '</div>' +
+    '<div class="qb"><button data-q="ver" data-i="' + i + '" class="' + (t.verified ? "on" : "") + '">موثّق ✓</button><button data-q="vis" data-i="' + i + '" class="' + (t.visible !== false ? "on" : "") + '">' + (t.visible !== false ? "ظاهر" : "مخفي") + '</button></div>' +
+    det("t" + i, "تعديل التفاصيل", fields(t, FT, "teachers", i) + '<div class="row"><button class="btn r sm" data-del="' + i + '">حذف الأستاذ</button></div>') + '</div>';
+}
+function groupCard(g, i){
+  const full = g.bookedSeats >= g.totalSeats, pc = g.totalSeats ? Math.min(100, Math.round(g.bookedSeats / g.totalSeats * 100)) : 0;
+  return '<div class="card"><b>' + esc(g.title || "حصة جديدة") + '</b><span class="bdg ' + (g.status === "open" ? "v" : "") + '">' + ({open:"مفتوحة", full:"مكتملة", closed:"مغلقة"}[g.status] || g.status) + '</span>' +
+    '<div class="hint">' + esc([g.teacherName, g.dateTime].filter(Boolean).join(" | ")) + '</div>' +
+    '<div class="pb' + (full ? " f" : "") + '"><i style="width:' + pc + '%"></i></div><div class="hint">حجز ' + fmt(g.bookedSeats) + ' من ' + fmt(g.totalSeats) + ' — متبقي ' + fmt(Math.max(0, g.totalSeats - g.bookedSeats)) + ' مقاعد</div>' +
+    '<div class="row"><button class="btn sm" data-seat="1" data-i="' + i + '">+1 حاجز</button><button class="btn g sm" data-seat="-1" data-i="' + i + '">-1 حاجز</button></div>' +
+    det("g" + i, "تعديل التفاصيل", fields(g, FG, "groupSessions", i) + '<div class="row"><button class="btn r sm" data-del="' + i + '">حذف الحصة</button></div>') + '</div>';
+}
+function bookingCard(b, i){
+  return '<div class="card"><b class="ltr">' + esc(b.code) + '</b> <b>' + esc(b.studentName) + '</b>' +
+    '<div class="hint">' + esc([b.teacherName, b.subject, b.lessonType].filter(Boolean).join(" | ")) + ' — الإجمالي ' + fmt(tot(b)) + " " + esc(DB.settings.currency) + '</div>' +
+    '<div class="qb">' + Object.keys(BS).map(k => '<button data-bs="' + k + '" data-i="' + i + '" class="' + (b.status === k ? "on" + (k === "cancelled" ? " un" : "") : "") + '">' + BS[k] + '</button>').join("") + '</div>' +
+    '<div class="row"><button class="btn y sm" data-wa="' + i + '">إبلاغ الطالب عبر واتساب</button></div>' +
+    det("b" + i, "تعديل التفاصيل والملاحظة", fields(b, FB, "bookings", i) + '<div class="row"><button class="btn r sm" data-del="' + i + '">حذف الحجز</button></div>') + '</div>';
+}
+function settingsView(){
+  const c = k => 'data-cfg="' + k + '"';
+  return '<div class="card"><h3>إعدادات الربط مع GitHub</h3><div class="warn">تُحفظ هذه البيانات في متصفح هاتفك فقط. أنشئ توكن Fine-grained لهذا المستودع وحده بصلاحية Contents: Read and write.</div>' +
+    '<div class="fg"><div><div class="l">اسم الحساب (owner)</div><input ' + c("owner") + ' dir="ltr" value="' + esc(cfg.owner) + '"></div><div><div class="l">اسم المستودع (repo)</div><input ' + c("repo") + ' dir="ltr" value="' + esc(cfg.repo) + '"></div>' +
+    '<div><div class="l">الفرع</div><input ' + c("branch") + ' dir="ltr" value="' + esc(cfg.branch) + '"></div><div><div class="l">مسار الملف</div><input ' + c("path") + ' dir="ltr" value="' + esc(cfg.path) + '"></div></div>' +
+    '<div class="l">GitHub Token</div><input type="password" autocomplete="off" ' + c("token") + ' dir="ltr" value="' + esc(cfg.token) + '" placeholder="github_pat_...">' +
+    '<div class="row"><button class="btn g" id="pl">سحب أحدث البيانات من GitHub</button><button class="btn" id="pb2">نشر التعديلات على الموقع</button></div></div>' +
+    '<div class="card"><h3>العمولة وشريط الإعلانات</h3>' + fields(DB.settings, FS, "settings", "") + '</div>' +
+    '<div class="card"><h3>نسخ احتياطي واستعادة</h3><div class="row"><button class="btn g" id="ex">تصدير data.json</button><button class="btn g" id="im">استيراد data.json</button><input type="file" id="imf" accept=".json,application/json" hidden></div></div>' +
+    '<div class="card"><h3>الأمان</h3><div class="l">رمز PIN جديد (4 أرقام أو أكثر)</div><input id="np" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><div class="hint">الرمز يُحفظ مشفّراً على هذا الجهاز فقط. الرمز الافتراضي 7373 فغيّره.</div>' +
+    '<div class="row"><button class="btn" id="sp">حفظ الرمز</button><button class="btn r" id="lo">حذف التوكن من هذا الجهاز</button></div></div>';
+}
+function render(){
+  if(!DB) DB = blankDB();
+  $("#tabs").innerHTML = Object.keys(TABS).map(k => '<button data-tab="' + k + '" class="' + (k === tab ? "on" : "") + '">' + TABS[k] + (k !== "settings" ? " (" + fmt(DB[k].length) + ")" : "") + '</button>').join("");
+  renderStats();
+  let h = "";
+  if(tab === "settings") h = settingsView();
+  else {
+    if(tab === "bookings") h += '<div class="warn">ملف data.json عام. اكتب آخر 4 أرقام فقط من هاتف الطالب. زر واتساب يطلب الرقم الكامل عند الضغط ولا يحفظه.</div>';
+    h += '<div class="row"><button class="btn" data-add="1">+ إضافة ' + ({teachers:"أستاذ", groupSessions:"حصة جماعية", bookings:"حجز"}[tab]) + '</button>' + (tab === "teachers" ? '<button class="btn g" id="imp">استيراد أستاذ (JSON)</button>' : "") + '</div><div id="impb"></div>';
+    const fn = {teachers:teacherCard, groupSessions:groupCard, bookings:bookingCard}[tab];
+    h += DB[tab].map(fn).join("") || '<p class="hint">لا يوجد شيء بعد.</p>';
+  }
+  $("#app").innerHTML = h; bindDyn();
+}
+function bindDyn(){
+  const g = id => document.getElementById(id);
+  if(g("pl")) g("pl").onclick = () => pull(false);
+  if(g("pb2")) g("pb2").onclick = publish;
+  if(g("ex")) g("ex").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], {type:"application/json"})); a.download = "data.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
+  if(g("im")) g("im").onclick = () => g("imf").click();
+  if(g("imf")) g("imf").onchange = e => { const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = () => { try{ const d = JSON.parse(r.result); if(!Array.isArray(d.teachers)) throw 0; if(!confirm("استبدال البيانات الحالية بالملف؟")) return; DB = normalize(d); mark(); render(); toast("تم الاستيراد. اضغط نشر لتطبيقه على الموقع"); }catch(x){ toast("ملف غير صالح", 1); } }; r.readAsText(f); };
+  if(g("sp")) g("sp").onclick = async () => { const v = g("np").value.trim(); if(!/^\d{4,12}$/.test(v)){ toast("أدخل 4 أرقام على الأقل", 1); return; } localStorage.setItem(PINK, await hashPin(v)); g("np").value = ""; toast("تم تغيير الرمز"); };
+  if(g("lo")) g("lo").onclick = () => { if(confirm("حذف التوكن من هذا الجهاز؟")){ cfg.token = ""; localStorage.setItem(LS, JSON.stringify(cfg)); render(); toast("تم الحذف"); } };
+  if(g("imp")) g("imp").onclick = () => {
+    g("impb").innerHTML = '<div class="card"><div class="l">ألصق JSON الأستاذ</div><textarea id="ij" dir="ltr"></textarea><button class="btn" id="ig" style="margin-top:8px">إضافة</button></div>';
+    g("ig").onclick = () => { try{
+      let v = JSON.parse(g("ij").value); v = Array.isArray(v) ? v : [v];
+      v.forEach(t => { if(!t || !t.name) throw new Error("بيانات ناقصة"); if(!t.id || DB.teachers.some(x => x.id === t.id)) t.id = "t_" + nextN(DB.teachers, "id", 101); t.verified = false; t.visible = false; DB.teachers.push(Object.assign(BL.teachers(0), t)); });
+      mark(); render(); toast("تمت الإضافة مخفياً حتى تفعّله");
+    }catch(e){ toast("JSON غير صالح: " + e.message, 1); } };
+  };
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener("toggle", e => { const k = e.target.dataset && e.target.dataset.k; if(k){ e.target.open ? openSet.add(k) : openSet.delete(k); } }, true);
+document.addEventListener("click", e => {
+  if(!DB) return;
+  const T = e.target.closest("[data-tab]"); if(T){ tab = T.dataset.tab; render(); return; }
+  if(e.target.closest("[data-add]")){ DB[tab].push(BL[tab](nextN(DB[tab], tab === "bookings" ? "code" : "id", tab === "bookings" ? 1001 : 101))); mark(); render(); return; }
+  const D = e.target.closest("[data-del]"); if(D){ if(confirm("حذف هذا العنصر؟")){ DB[tab].splice(+D.dataset.del, 1); mark(); render(); } return; }
+  const Q = e.target.closest("[data-q]");
+  if(Q){ const t = DB.teachers[+Q.dataset.i]; if(Q.dataset.q === "av") t.availabilityStatus = Q.dataset.v; else if(Q.dataset.q === "ver") t.verified = !t.verified; else t.visible = t.visible === false; mark(); render(); return; }
+  const S = e.target.closest("[data-seat]");
+  if(S){ const g = DB.groupSessions[+S.dataset.i]; g.bookedSeats = Math.max(0, Math.min(g.totalSeats, (g.bookedSeats || 0) + +S.dataset.seat)); autoClose(g); mark(); render(); return; }
+  const B = e.target.closest("[data-bs]"); if(B){ DB.bookings[+B.dataset.i].status = B.dataset.bs; mark(); render(); return; }
+  const W = e.target.closest("[data-wa]"); if(W) notify(DB.bookings[+W.dataset.wa]);
+});
+function notify(b){
+  const n = (prompt("أدخل رقم واتساب الطالب كاملاً بالصيغة الدولية (لن يُحفظ)", "") || "").replace(/\D/g, ""); if(n.length < 8) return;
+  const M = {pending:"تم استلام طلبك وهو الآن قيد المراجعة.", booking:"طلبك قيد الحجز، ونرتّب الموعد مع الأستاذ.", approved:"تمت الموافقة على حجزك. نتمنى لك حصة موفقة.", done:"اكتملت حصتك. شكراً لثقتك بنا.", cancelled:"نأسف، تم إلغاء طلبك."};
+  const txt = "السلام عليكم " + (b.studentName || "") + "\nطلبك رقم " + b.code + (b.teacherName ? " مع " + b.teacherName : "") + "\nالحالة: " + BS[b.status] + "\n" + M[b.status] + (b.note ? "\nملاحظة: " + b.note : "");
+  window.open("https://wa.me/" + n + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+}
+function onEdit(e){
+  const el = e.target;
+  if(el.dataset.cfg){ cfg[el.dataset.cfg] = el.value.trim(); try{ localStorage.setItem(LS, JSON.stringify(cfg)); }catch(x){} return; }
+  const c = el.dataset.c; if(!c || !DB) return;
+  const o = c === "settings" ? DB.settings : DB[c][+el.dataset.i], t = el.dataset.t, p = el.dataset.p;
+  let v = el.value;
+  if(t === "b") v = el.checked; else if(t === "n") v = v === "" ? 0 : +v; else if(t === "l") v = v.split(/\s*[|،,]\s*/).map(x => x.trim()).filter(Boolean);
+  if(p === "studentPhone"){ v = v.replace(/\D/g, "").slice(-4); if(e.type === "change") el.value = v; }
+  setP(o, p, v); mark();
+  if(e.type !== "change") return;
+  if(c === "groupSessions" && (p === "bookedSeats" || p === "totalSeats")){ autoClose(o); render(); }
+  else if(c === "bookings" && p === "teacherAmount"){ o.commissionAmount = comm(v); o.totalPrice = v + o.commissionAmount; render(); }
+  else if(c === "bookings" && p === "commissionAmount"){ o.totalPrice = (o.teacherAmount || 0) + v; render(); }
+  else if(c === "settings" && (p === "currency" || p === "commissionValue" || p === "commissionType")) renderStats();
+}
+document.addEventListener("input", onEdit); document.addEventListener("change", onEdit);
+window.addEventListener("beforeunload", e => { if(dirty){ e.preventDefault(); e.returnValue = ""; } });
+
+function boot(){ DB = blankDB(); if(!ready()) tab = "settings"; render(); if(ready()) pull(true); }
+if(sessionStorage.getItem("c73_ok") === "1"){ $("#lock").hidden = true; $("#shell").hidden = false; boot(); }
+else $("#pin").focus();
+</script>
+</body>
+</html>
