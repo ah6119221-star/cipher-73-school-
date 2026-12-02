@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T05:41:07.724Z",
+  "updatedAt": "2026-12-02T05:43:17.965Z",
   "settings": {
     "currency": "ج.س",
     "commissionType": "percentage",
@@ -28,7 +28,7 @@
       "availabilityText": "العصر ",
       "availabilityStatus": "available",
       "verified": false,
-      "visible": false,
+      "visible": true,
       "rating": 2.5,
       "completedSessions": 3,
       "pricing": {
